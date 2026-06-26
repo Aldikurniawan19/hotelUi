@@ -1,0 +1,490 @@
+---
+// src/pages/index.astro
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import BookingBar from '../components/BookingBar.astro';
+import RoomCard from '../components/RoomCard.astro';
+
+// Images list (stunning Unsplash photos matching Forest Luxury palette)
+const heroImage = "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?q=80&w=1200&auto=format&fit=crop";
+const canopyImage = "https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=800&auto=format&fit=crop";
+const glasshouseImage = "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=800&auto=format&fit=crop";
+const obsidianImage = "https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=1200&auto=format&fit=crop";
+const thermalPoolImage = "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=800&auto=format&fit=crop";
+const culinaryImage = "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=600&auto=format&fit=crop";
+const teaPavilionImage = "https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=600&auto=format&fit=crop";
+---
+
+<Layout>
+  <!-- Global Navigation Header -->
+  <Navbar />
+
+  <!-- 1. HERO SECTION -->
+  <section class="relative min-h-[100dvh] flex flex-col justify-between pt-24 pb-12 px-6 md:px-12 bg-gradient-to-b from-brand-bone to-[#F4F4F1] overflow-hidden">
+    
+    <!-- Hero Main Contents -->
+    <div class="max-w-5xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 items-center gap-12 md:gap-16 my-auto">
+      
+      <!-- Copy Block (Left Column) -->
+      <div class="md:col-span-7 flex flex-col gap-6 text-left">
+        <!-- Optional brand label -->
+        <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-rust font-bold">Resor & Sanctuary Pribadi</span>
+        
+        <!-- Main Headline -->
+        <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-brand-pine leading-[1.1] reveal-on-scroll">
+          Keheningan Berbicara.<br />
+          <span class="italic font-normal text-brand-rust">Arsitektur</span> Bernafas.
+        </h1>
+        
+        <!-- Short focused subtext (max 20 words) -->
+        <p class="text-base text-brand-pine/70 leading-relaxed max-w-[45ch] reveal-on-scroll" style="animation-delay: 150ms;">
+          Sebuah sanctuary pegunungan kontemporer yang dipahat di tengah hutan Tyrolean. Dirancang untuk ketenangan absolut.
+        </p>
+        
+        <!-- CTAs -->
+        <div class="flex items-center gap-6 mt-2 reveal-on-scroll" style="animation-delay: 200ms;">
+          <a href="#suites" class="group inline-flex items-center gap-3 bg-brand-pine text-brand-bone pl-6 pr-2 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:bg-brand-rust active:scale-[0.98]">
+            Jelajahi Kamar
+            <span class="w-8 h-8 rounded-full bg-brand-bone/10 flex items-center justify-center transition-transform duration-500 ease-fluid group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-brand-bone/20">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-3.5 h-3.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </span>
+          </a>
+          <a href="#philosophy" class="text-xs font-semibold tracking-wider uppercase text-brand-pine hover:text-brand-rust transition-colors duration-300">
+            Konsep Kami &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Feature Image (Right Column) -->
+      <div class="md:col-span-5 w-full aspect-[4/5] reveal-on-scroll" style="animation-delay: 250ms;">
+        <div class="double-bezel-outer p-1.5 h-full">
+          <div class="double-bezel-inner h-full overflow-hidden rounded-[calc(2rem-0.5rem)] relative">
+            <img 
+              src={heroImage} 
+              alt="Eksterior Välis Resort pegunungan saat senja" 
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-pine/20 to-transparent pointer-events-none"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Booking Quick Search Bar (Sticky-adjacent bottom layer) -->
+    <div class="w-full mt-8">
+      <BookingBar />
+    </div>
+
+  </section>
+
+  <!-- 2. ACCREDITED LOGO WALL (Under Hero) -->
+  <section class="py-12 border-y border-brand-pine/5 bg-[#FAFAF9]">
+    <div class="max-w-5xl mx-auto px-6 flex flex-wrap items-center justify-around gap-8 md:gap-12 opacity-40 grayscale contrast-200 stagger-children">
+      <!-- Logo 1: Leading Hotels of the World (Monogram representation) -->
+      <svg class="h-6" fill="currentColor" viewBox="0 0 100 24" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="18" font-family="Georgia, serif" font-size="14" font-weight="bold" letter-spacing="1">L H W</text>
+        <circle cx="90" cy="12" r="6" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      </svg>
+      <!-- Logo 2: Design Hotels (Dots representation) -->
+      <svg class="h-5" fill="currentColor" viewBox="0 0 120 24" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="17" font-family="sans-serif" font-size="12" font-weight="900" letter-spacing="2">DESIGN HOTELS</text>
+      </svg>
+      <!-- Logo 3: Relais & Chateaux -->
+      <svg class="h-6" fill="currentColor" viewBox="0 0 140 24" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="18" font-family="Georgia, serif" font-style="italic" font-size="13" letter-spacing="0.5">Relais & Châteaux</text>
+      </svg>
+      <!-- Logo 4: Condé Nast Johansens -->
+      <svg class="h-5" fill="currentColor" viewBox="0 0 130 24" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="16" font-family="sans-serif" font-size="11" font-weight="300" letter-spacing="3">CONDÉ NAST</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 3. PHILOSOPHY SECTION (Staggered Layout) -->
+  <section id="philosophy" class="py-24 md:py-36 bg-brand-bone relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
+      
+      <!-- Photo Block (Left) -->
+      <div class="md:col-span-5 order-2 md:order-1 reveal-fade-left">
+        <div class="double-bezel-outer p-1.5">
+          <div class="double-bezel-inner overflow-hidden rounded-[calc(2rem-0.5rem)] aspect-[3/4]">
+            <img 
+              src={culinaryImage} 
+              alt="Sajian kuliner organik lokal di Välis" 
+              class="w-full h-full object-cover transition-transform duration-[1500ms] hover:scale-105"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Copy Block (Right) -->
+      <div class="md:col-span-7 order-1 md:order-2 flex flex-col gap-6 text-left reveal-fade-right">
+        <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-brand-pine leading-tight">
+          Di Mana Keheningan Berbicara dan <span class="italic text-brand-rust">Alam Memulihkan</span>.
+        </h2>
+        
+        <div class="flex flex-col gap-4 text-sm text-brand-pine/70 leading-relaxed max-w-[55ch]">
+          <p>
+            VÄLIS dirancang sebagai jawaban arsitektural terhadap kebisingan kehidupan modern. Tersembunyi di punggung bukit terpencil di Pegunungan Alpen Austria, bangunan ini menggunakan kayu pinus alami, batu bata lokal, dan air mineral murni untuk menghubungkan kembali indra Anda dengan alam.
+          </p>
+          <p>
+            Sajian kuliner kami sepenuhnya dari hutan ke meja, bersumber dari kebun dapur dan pemandu foraging lokal kami. Di sini, kemewahan bukan tentang berlebihan, melainkan tentang ruang untuk bernafas dan waktu untuk merenung.
+          </p>
+        </div>
+
+        <!-- Editorial Quote -->
+        <blockquote class="border-l border-brand-rust/30 pl-6 my-4">
+          <p class="font-serif text-lg md:text-xl text-brand-pine/90 italic leading-relaxed">
+            "VÄLIS menyingkirkan hal-hal sepele untuk menawarkan kemewahan sejati: kedamaian murni yang tak terganggu."
+          </p>
+          <cite class="font-mono text-[9px] uppercase tracking-wider text-brand-pine/50 block mt-2 not-italic">
+            &mdash; Condé Nast Traveler, Pilihan Editor
+          </cite>
+        </blockquote>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. SUITES BENTO GRID SECTION (Asymmetrical Layout) -->
+  <section id="suites" class="py-24 md:py-36 bg-[#0A1911] text-brand-bone relative overflow-hidden">
+    
+    <!-- Ambient glowing light (Low opacity backdrop gradient) -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-brand-sage/10 blur-[120px] pointer-events-none parallax-float" data-speed="0.08" aria-hidden="true"></div>
+
+    <div class="max-w-5xl mx-auto px-6">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 md:mb-24 reveal-on-scroll">
+        <div class="flex flex-col gap-4">
+          <!-- Maximum 1 Eyebrow per 3 sections (This is our 1st eyebrow on the page) -->
+          <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-rust font-bold">Akomodasi</span>
+          <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-light tracking-tight leading-tight">
+            Tempat Persembunyian <span class="italic text-brand-sage">Arsitektural</span>
+          </h2>
+        </div>
+        <p class="text-sm text-brand-bone/60 max-w-[35ch] leading-relaxed">
+          Tiga gaya akomodasi eksklusif yang diposisikan secara cermat untuk memastikan privasi mutlak dan pemandangan panorama.
+        </p>
+      </div>
+
+      <!-- Bento Grid (Asymmetrical Layout) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 stagger-children">
+        
+        <!-- Suite 1 (Canopy Pavilion) - Span 8 columns -->
+        <RoomCard 
+          title="Pavilion Kanopi"
+          description="Melayang dua belas meter di atas lantai hutan, Kanopi menampilkan lantai kaca dan balkon melingkar menghadap lembah."
+          image={canopyImage}
+          price="€850"
+          size="98 m²"
+          capacity="2 Tamu"
+          view="Hutan & Lembah"
+          class="md:col-span-8"
+          delay="0ms"
+        />
+
+        <!-- Suite 2 (Glasshouse Villa) - Span 4 columns -->
+        <RoomCard 
+          title="Vila Kaca"
+          description="Sebuah pavilion baja dan kaca geometris yang diposisikan di samping kolam air panas refleksi kami. Pengalaman penuh."
+          image={glasshouseImage}
+          price="€720"
+          size="82 m²"
+          capacity="2 Tamu"
+          view="Danau Alpen"
+          class="md:col-span-4"
+          delay="100ms"
+        />
+
+        <!-- Suite 3 (Obsidian Suite) - Span 12 columns (Full width split view) -->
+        <div class="md:col-span-12 double-bezel-outer-dark p-1.5 md:p-2 bg-brand-bone/5 shadow-[0_12px_30px_rgba(0,0,0,0.2)] reveal-on-scroll" style="animation-delay: 200ms;">
+          <div class="double-bezel-inner-dark bg-brand-pine overflow-hidden h-full flex flex-col md:flex-row">
+            <!-- Left Side Image -->
+            <div class="w-full md:w-1/2 aspect-[4/3] md:aspect-auto overflow-hidden relative group">
+              <img 
+                src={obsidianImage} 
+                alt="Tampilan Kamar Obsidian" 
+                class="w-full h-full object-cover transition-transform duration-[1200ms] ease-fluid group-hover:scale-105" 
+              />
+              <div class="absolute top-4 left-4 bg-brand-bone/10 backdrop-blur-md text-brand-bone px-4 py-1.5 rounded-full text-xs font-mono tracking-wider">
+                €1,100<span class="text-[9px] text-brand-bone/60"> / Malam</span>
+              </div>
+            </div>
+            
+            <!-- Right Side Info -->
+            <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-between gap-8 text-left">
+              <div class="flex flex-col gap-4">
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-mono text-[9px] uppercase tracking-wider bg-brand-bone/5 text-brand-bone/80 px-2.5 py-1 rounded-full border border-brand-bone/10">145 m²</span>
+                  <span class="font-mono text-[9px] uppercase tracking-wider bg-brand-bone/5 text-brand-bone/80 px-2.5 py-1 rounded-full border border-brand-bone/10">2 Tamu</span>
+                  <span class="font-mono text-[9px] uppercase tracking-wider bg-brand-bone/5 text-brand-bone/80 px-2.5 py-1 rounded-full border border-brand-bone/10">Panorama Puncak</span>
+                </div>
+                <h3 class="font-serif text-3xl font-medium tracking-tight text-brand-bone leading-tight">Kamar Obsidian</h3>
+                <p class="text-sm text-brand-bone/70 leading-relaxed">
+                  Dibuat sepenuhnya dari batu slate gelap dan kayu cedar, Obsidian adalah hunian utama kami. Dilengkapi kolam air panas outdoor pribadi, perapian batu terbuka, dan teleskop pribadi untuk langit malam Tyrolean.
+                </p>
+              </div>
+
+              <div class="border-t border-brand-bone/10 pt-6 flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span class="font-mono text-[9px] uppercase tracking-wider text-brand-bone/40 font-semibold">Fasilitas Premium</span>
+                  <span class="text-xs text-brand-bone/80 font-medium">Makan Malam Eksklusif & Sommelier di Kamar</span>
+                </div>
+
+                <a href="#inquire" class="group inline-flex items-center gap-3 bg-brand-bone text-brand-pine pl-4 pr-2 py-1.5 rounded-full text-[10px] font-semibold tracking-widest uppercase transition-all duration-300 hover:bg-brand-rust hover:text-brand-bone active:scale-[0.98]">
+                  Pesan Obsidian
+                  <span class="w-6 h-6 rounded-full bg-brand-pine/10 flex items-center justify-center transition-transform duration-500 ease-fluid group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-brand-pine/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-3 h-3 text-brand-pine group-hover:text-brand-bone">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. AMENITIES / EXPERIENCES SECTION -->
+  <section id="experiences" class="py-24 md:py-36 bg-[#F4F4F1] relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-6">
+      
+      <!-- Section Header -->
+      <div class="max-w-xl text-left mb-16 md:mb-24 flex flex-col gap-4 reveal-on-scroll">
+        <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-brand-pine leading-tight">
+          Seni <span class="italic text-brand-rust">Bersantai</span>
+        </h2>
+        <p class="text-sm text-brand-pine/70 leading-relaxed">
+          Segarkan tubuh dan fokuskan pikiran Anda dengan kolam termal, ritual teh pelan, dan sajian organik dari hutan ke meja.
+        </p>
+      </div>
+
+      <!-- Experience Bento Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        
+        <!-- Experience 1: Mineral Hot Pools (Left col, Span 7) -->
+        <div class="md:col-span-7 double-bezel-outer p-1.5 bg-brand-pine/5 reveal-fade-left">
+          <div class="double-bezel-inner bg-brand-bone overflow-hidden h-full flex flex-col justify-between">
+            <div class="aspect-[16/9] w-full overflow-hidden">
+              <img 
+                src={thermalPoolImage} 
+                alt="Kolam mineral air panas termal infinity di Välis" 
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-6 md:p-8 flex flex-col gap-3 text-left">
+              <h3 class="font-serif text-2xl font-medium text-brand-pine">Mata Air Panas Hutan</h3>
+              <p class="text-xs text-brand-pine/70 leading-relaxed">
+                Berendam di air mineral geotermal alami bersuhu 38°C yang ditarik dari kedalaman 400 meter di bawah dasar batu gamping. Dikelilingi oleh pohon-pohon cemara purba dengan pemandangan Alpen yang memukau.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience 2 & 3: Culinary & Tea (Right cols, Span 5 stack) -->
+        <div class="md:col-span-5 flex flex-col gap-8">
+          
+          <!-- Culinary -->
+          <div class="double-bezel-outer p-1.5 bg-brand-pine/5 reveal-fade-right" style="animation-delay: 100ms;">
+            <div class="double-bezel-inner bg-brand-bone overflow-hidden flex flex-row items-center p-4 gap-4">
+              <div class="w-24 h-24 rounded-2xl overflow-hidden shrink-0">
+                <img src={culinaryImage} alt="Sajian kuliner gourmet dari hutan ke meja" class="w-full h-full object-cover" />
+              </div>
+              <div class="flex flex-col gap-1.5 text-left">
+                <h4 class="font-serif text-lg font-medium text-brand-pine">Kuliner Alpen</h4>
+                <p class="text-[11px] text-brand-pine/70 leading-normal">
+                  Menu lokal dari hutan ke meja yang diolah oleh Chef Michael Välis. Teknik tradisional bertemu dengan plating arsitektural.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tea Room -->
+          <div class="double-bezel-outer p-1.5 bg-brand-pine/5 reveal-fade-right" style="animation-delay: 200ms;">
+            <div class="double-bezel-inner bg-brand-bone overflow-hidden flex flex-row items-center p-4 gap-4">
+              <div class="w-24 h-24 rounded-2xl overflow-hidden shrink-0">
+                <img src={teaPavilionImage} alt="Pavilion ritual teh Zen" class="w-full h-full object-cover" />
+              </div>
+              <div class="flex flex-col gap-1.5 text-left">
+                <h4 class="font-serif text-lg font-medium text-brand-pine">Pavilion Teh Zen</h4>
+                <p class="text-[11px] text-brand-pine/70 leading-normal">
+                  Nikmati infusi herbal, teh rosehip liar, dan matcha organik pilihan di pavilion kayu terapung kami di atas mata air.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. RESERVATION INQUIRY FORM -->
+  <section id="inquire" class="py-24 md:py-36 bg-brand-bone relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
+      
+      <!-- Text Description (Left) -->
+      <div class="md:col-span-5 text-left flex flex-col gap-6 reveal-fade-left">
+        <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-rust font-bold">Reservasi</span>
+        <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-brand-pine leading-tight">
+          Mulai <span class="italic text-brand-rust">Menginap di Sanctuary</span>
+        </h2>
+        <p class="text-sm text-brand-pine/70 leading-relaxed">
+          Setiap kamar kami menampung maksimal dua tamu per vila untuk menjaga suasana meditatif resor. Kirimkan tanggal dan detail Anda; tim kami akan merespons dalam 4 jam.
+        </p>
+        <div class="flex flex-col gap-2 font-mono text-xs text-brand-pine/60 mt-4">
+          <p>VALIS ARCHITECTURAL HIDEAWAYS</p>
+          <p>ALAMAT: FORSTSTRASSE 18, 6020 TYROL</p>
+          <p>EMAIL: HOST@VALISRESORT.COM</p>
+        </div>
+      </div>
+
+      <!-- Form (Right) - Double-Bezel Frame -->
+      <div class="md:col-span-7 w-full reveal-on-scroll" style="animation-delay: 150ms;">
+        <div class="double-bezel-outer p-1.5 md:p-2 bg-brand-pine/5 shadow-[0_16px_40px_rgba(10,25,17,0.05)]">
+          <form class="double-bezel-inner bg-[#FAFAF9] p-6 md:p-10 flex flex-col gap-6 text-left">
+            
+            <!-- Grid fields: Name & Email -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="flex flex-col gap-1.5">
+                <label for="name" class="font-mono text-[9px] uppercase tracking-wider text-brand-pine/60 font-semibold">Nama Lengkap</label>
+                <input 
+                  type="text" 
+                  id="name" 
+                  name="name" 
+                  placeholder="cth. Siti Nurhaliza"
+                  class="bg-white border border-brand-pine/10 rounded-lg px-4 py-2.5 text-sm text-brand-pine placeholder-brand-pine/30 focus:outline-none focus:border-brand-rust/45 transition-colors duration-300 w-full"
+                  required
+                />
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="email" class="font-mono text-[9px] uppercase tracking-wider text-brand-pine/60 font-semibold">Alamat Email</label>
+                <input 
+                  type="email" 
+                  id="email" 
+                  name="email" 
+                  placeholder="elena@example.com"
+                  class="bg-white border border-brand-pine/10 rounded-lg px-4 py-2.5 text-sm text-brand-pine placeholder-brand-pine/30 focus:outline-none focus:border-brand-rust/45 transition-colors duration-300 w-full"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Date select fields -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="flex flex-col gap-1.5">
+                <label for="form-check-in" class="font-mono text-[9px] uppercase tracking-wider text-brand-pine/60 font-semibold">Tanggal Kedatangan</label>
+                <input 
+                  type="date" 
+                  id="form-check-in" 
+                  name="form-check-in" 
+                  class="bg-white border border-brand-pine/10 rounded-lg px-4 py-2.5 text-sm text-brand-pine focus:outline-none focus:border-brand-rust/45 transition-colors duration-300 w-full cursor-pointer"
+                  required
+                />
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="form-check-out" class="font-mono text-[9px] uppercase tracking-wider text-brand-pine/60 font-semibold">Tanggal Keberangkatan</label>
+                <input 
+                  type="date" 
+                  id="form-check-out" 
+                  name="form-check-out" 
+                  class="bg-white border border-brand-pine/10 rounded-lg px-4 py-2.5 text-sm text-brand-pine focus:outline-none focus:border-brand-rust/45 transition-colors duration-300 w-full cursor-pointer"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Suite preference selection -->
+            <div class="flex flex-col gap-1.5">
+              <label for="form-suite" class="font-mono text-[9px] uppercase tracking-wider text-brand-pine/60 font-semibold">Pilihan Kamar</label>
+              <select 
+                id="form-suite" 
+                name="form-suite" 
+                class="bg-white border border-brand-pine/10 rounded-lg px-4 py-2.5 text-sm text-brand-pine focus:outline-none focus:border-brand-rust/45 transition-colors duration-300 w-full cursor-pointer"
+              >
+                <option value="canopy">Pavilion Kanopi</option>
+                <option value="glasshouse">Vila Kaca</option>
+                <option value="obsidian">Kamar Obsidian</option>
+              </select>
+            </div>
+
+            <!-- Text area Message -->
+            <div class="flex flex-col gap-1.5">
+              <label for="notes" class="font-mono text-[9px] uppercase tracking-wider text-brand-pine/60 font-semibold">Permintaan Khusus / Catatan Tamu</label>
+              <textarea 
+                id="notes" 
+                name="notes" 
+                rows="3" 
+                placeholder="Bagikan pantangan makanan, permintaan diet, atau instruksi khusus menginap..."
+                class="bg-white border border-brand-pine/10 rounded-lg px-4 py-2.5 text-sm text-brand-pine placeholder-brand-pine/30 focus:outline-none focus:border-brand-rust/45 transition-colors duration-300 w-full resize-none"
+              ></textarea>
+            </div>
+
+            <!-- Inquiry CTA Submit Button (Tactile scale) -->
+            <button 
+              type="submit" 
+              class="group flex items-center justify-center gap-3 bg-brand-pine text-brand-bone pl-8 pr-3 py-3 rounded-full text-xs font-semibold tracking-widest uppercase transition-all duration-300 hover:bg-brand-rust active:scale-[0.98] w-full"
+            >
+              Kirim Permintaan Reservasi
+              <span class="w-8 h-8 rounded-full bg-brand-bone/10 flex items-center justify-center transition-transform duration-500 ease-fluid group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-brand-bone/20">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                </svg>
+              </span>
+            </button>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. FOOTER SECTION -->
+  <footer class="bg-brand-pine text-brand-bone/85 py-16 px-6 md:px-12 border-t border-brand-bone/10 relative overflow-hidden">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-start justify-between gap-12">
+      
+      <!-- Brand & Copy Info -->
+      <div class="flex flex-col gap-4 text-left max-w-sm">
+        <span class="font-serif text-3xl font-bold tracking-widest text-brand-bone">VÄLIS</span>
+        <p class="text-xs text-brand-bone/60 leading-relaxed">
+          Resor arsitektur kontemporer yang dirancang untuk pemulihan dan keheningan. Tersembunyi jauh di pegunungan Tyrol, Austria.
+        </p>
+        <p class="font-mono text-[9px] tracking-wider text-brand-bone/40 mt-4">
+          &copy; 2026 VÄLIS RESORTS INC. SEMUA HAK DILINDUNGI.
+        </p>
+      </div>
+
+      <!-- Links Column 1: Directory -->
+      <div class="flex flex-col gap-3 text-left">
+        <h5 class="font-mono text-[10px] uppercase tracking-wider text-brand-rust font-bold">Sanctuary</h5>
+        <a href="#suites" class="text-xs hover:text-brand-rust transition-colors duration-300">Kamar & Vila</a>
+        <a href="#philosophy" class="text-xs hover:text-brand-rust transition-colors duration-300">Filosofi Konsep</a>
+        <a href="#experiences" class="text-xs hover:text-brand-rust transition-colors duration-300">Mata Air Panas Hutan</a>
+        <a href="#amenities" class="text-xs hover:text-brand-rust transition-colors duration-300">Fasilitas Sanctuary</a>
+      </div>
+
+      <!-- Links Column 2: Travel Info -->
+      <div class="flex flex-col gap-3 text-left">
+        <h5 class="font-mono text-[10px] uppercase tracking-wider text-brand-rust font-bold">Pertanyaan</h5>
+        <a href="#inquire" class="text-xs hover:text-brand-rust transition-colors duration-300">Reservasi Ketersediaan</a>
+        <span class="text-xs text-brand-bone/60">Tyrol, Austria</span>
+        <span class="text-xs text-brand-bone/60">Telepon: +43 (0) 512 987 654</span>
+      </div>
+
+    </div>
+  </footer>
+
+</Layout>

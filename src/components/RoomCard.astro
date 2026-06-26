@@ -1,0 +1,75 @@
+---
+// src/components/RoomCard.astro
+interface Props {
+  title: string;
+  description: string;
+  image: string;
+  price: string;
+  size: string;
+  capacity: string;
+  view: string;
+  class?: string;
+  delay?: string;
+}
+
+const { title, description, image, price, size, capacity, view, class: className = "", delay = "0ms" } = Astro.props;
+---
+
+<div 
+  class={`double-bezel-outer p-1.5 md:p-2 bg-brand-pine/5 shadow-[0_12px_30px_rgba(10,25,17,0.03)] reveal-on-scroll ${className}`}
+  style={`animation-delay: ${delay};`}
+>
+  <div class="double-bezel-inner bg-brand-bone overflow-hidden h-full flex flex-col justify-between">
+    
+    <!-- Image Box -->
+    <div class="relative w-full aspect-[4/3] overflow-hidden rounded-[calc(2rem-0.75rem)] group">
+      <img 
+        src={image} 
+        alt={title} 
+        class="w-full h-full object-cover transition-transform duration-[1200ms] ease-fluid group-hover:scale-105" 
+      />
+      <!-- Price Tag Floating Overlay -->
+      <div class="absolute top-4 right-4 bg-brand-pine/85 backdrop-blur-md text-brand-bone px-4 py-1.5 rounded-full text-xs font-mono tracking-wider">
+        {price}<span class="text-[9px] text-brand-bone/60"> / Malam</span>
+      </div>
+    </div>
+
+    <!-- Metadata & Details -->
+    <div class="p-6 md:p-8 flex flex-col justify-between flex-1 gap-6">
+      
+      <div class="flex flex-col gap-3">
+        <!-- Badge Metrics (Monospace Style) -->
+        <div class="flex flex-wrap gap-2">
+          <span class="font-mono text-[9px] uppercase tracking-wider bg-brand-pine/5 text-brand-pine/80 px-2.5 py-1 rounded-full border border-brand-pine/10">{size}</span>
+          <span class="font-mono text-[9px] uppercase tracking-wider bg-brand-pine/5 text-brand-pine/80 px-2.5 py-1 rounded-full border border-brand-pine/10">{capacity}</span>
+          <span class="font-mono text-[9px] uppercase tracking-wider bg-brand-pine/5 text-brand-pine/80 px-2.5 py-1 rounded-full border border-brand-pine/10">{view}</span>
+        </div>
+
+        <!-- Headline (Cormorant Garamond) -->
+        <h3 class="font-serif text-2xl md:text-3xl font-medium tracking-tight text-brand-pine leading-tight">{title}</h3>
+        
+        <!-- Description -->
+        <p class="text-sm text-brand-pine/70 leading-relaxed max-w-[45ch]">{description}</p>
+      </div>
+
+      <!-- Footer CTA (Nested Island Pattern) -->
+      <div class="border-t border-brand-pine/10 pt-6 flex items-center justify-between">
+        <div class="flex flex-col">
+          <span class="font-mono text-[9px] uppercase tracking-wider text-brand-pine/40 font-semibold">Fasilitas Termasuk</span>
+          <span class="text-xs text-brand-pine/80 font-medium">Akses Sauna & Kolam Air Panas</span>
+        </div>
+
+        <a href="#inquire" class="group inline-flex items-center gap-3 bg-brand-pine text-brand-bone pl-4 pr-2 py-1.5 rounded-full text-[10px] font-semibold tracking-widest uppercase transition-all duration-300 hover:bg-brand-rust active:scale-[0.98]">
+          Pesan
+          <span class="w-6 h-6 rounded-full bg-brand-bone/10 flex items-center justify-center transition-transform duration-500 ease-fluid group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-brand-bone/20">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-3 h-3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+            </svg>
+          </span>
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</div>

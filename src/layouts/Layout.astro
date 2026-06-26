@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { 
+	title = "VÄLIS Resort & Spa | Penginapan Mewah Hutan & Pegunungan",
+	description = "Rasakan kedamaian dan keindahan arsitektur di VÄLIS, sebuah resor hutan dan pegunungan ultra-mewah. Pesan vila eksklusif Anda hari ini."
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		
+		<!-- Preconnect to Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+	</head>
+	<body class="bg-brand-bone text-brand-charcoal font-sans antialiased min-h-screen relative overflow-x-hidden selection:bg-brand-rust selection:text-white">
+		<!-- Film Grain Overlay -->
+		<div class="film-grain" aria-hidden="true"></div>
+		
+		<!-- Main Content Slot -->
+		<slot />
+
+		<!-- Scroll Reveal & Parallax Engine -->
+		<script>
+			// Guard: skip all motion for users who prefer reduced motion
+			const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+			if (!prefersReduced) {
+				// ---- IntersectionObserver: Scroll Reveal ----
+				const revealTargets = document.querySelectorAll(
+					'.reveal-on-scroll, .reveal-fade-left, .reveal-fade-right, .reveal-scale-in, .stagger-children'
+				);
+
+				const revealObserver = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								// Read the per-element delay from inline style or data attribute
+								const el = entry.target as HTMLElement;
+								const delay = el.style.getPropertyValue('animation-delay') || el.dataset.delay || '0ms';
+								
+								// Apply the delay as transition-delay before revealing
+								el.style.transitionDelay = delay;
+
+								// Trigger reveal
+								el.classList.add('revealed');
+
+								// Stop observing once revealed (one-shot)
+								revealObserver.unobserve(el);
+							}
+						});
+					},
+					{
+						threshold: 0.15,   // Trigger when 15% of the element is visible
+						rootMargin: '0px 0px -60px 0px', // Slight offset so elements reveal a bit after entering
+					}
+				);
+
+				revealTargets.forEach((el) => revealObserver.observe(el));
+
+				// ---- Parallax Float (lightweight, rAF-based) ----
+				const parallaxElements = document.querySelectorAll('.parallax-float') as NodeListOf<HTMLElement>;
+
+				if (parallaxElements.length > 0) {
+					let ticking = false;
+
+					function updateParallax() {
+						const scrollY = window.scrollY;
+						parallaxElements.forEach((el) => {
+							const speed = parseFloat(el.dataset.speed || '0.15');
+							const rect = el.getBoundingClientRect();
+							const centerY = rect.top + rect.height / 2;
+							const viewCenter = window.innerHeight / 2;
+							const offset = (centerY - viewCenter) * speed;
+							el.style.setProperty('--parallax-y', String(offset));
+						});
+						ticking = false;
+					}
+
+					window.addEventListener('scroll', () => {
+						if (!ticking) {
+							requestAnimationFrame(updateParallax);
+							ticking = true;
+						}
+					}, { passive: true });
+				}
+			} else {
+				// If reduced motion, immediately show everything
+				document.querySelectorAll(
+					'.reveal-on-scroll, .reveal-fade-left, .reveal-fade-right, .reveal-scale-in, .stagger-children'
+				).forEach((el) => el.classList.add('revealed'));
+			}
+		</script>
+	</body>
+</html>
+
